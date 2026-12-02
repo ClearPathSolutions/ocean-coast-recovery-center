@@ -174,6 +174,23 @@ export default function Footer() {
                 />
               </a>
             ))}
+            {/* LegitScript certification seal — markup as issued by LegitScript.
+                Must stay a plain <img> hotlinked from static.legitscript.com. */}
+            <a
+              href="https://www.legitscript.com/websites/?checker_keywords=oceancoastrecovery.com"
+              target="_blank"
+              rel="noopener"
+              title="Verify LegitScript Approval for www.oceancoastrecovery.com"
+              className="shrink-0 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ocean-300"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="https://static.legitscript.com/seals/22176376.png"
+                alt="Verify Approval for www.oceancoastrecovery.com"
+                width={73}
+                height={79}
+              />
+            </a>
             <p className="max-w-[240px] text-xs leading-relaxed text-white/50">
               Accredited by The Joint Commission and licensed by the California
               Department of Health Care Services.
