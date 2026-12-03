@@ -58,10 +58,6 @@ export default function ContactPage() {
             );
           })}
         </div>
-        <div className="container-x mt-8">
-          {/* h2: sibling of the contact-card headings above. */}
-          <CorrespondenceDisclaimer variant="full" headingLevel={2} />
-        </div>
       </section>
 
       {/* Form + Map */}
@@ -90,6 +86,11 @@ export default function ContactPage() {
               className="min-h-[520px] w-full border-0"
             />
           </Reveal>
+        </div>
+        {/* Below the form + map so the form always comes first. h2: sibling of
+            the "Send a message" heading above. */}
+        <div className="container-x mt-10">
+          <CorrespondenceDisclaimer variant="full" headingLevel={2} />
         </div>
       </section>
     </>
