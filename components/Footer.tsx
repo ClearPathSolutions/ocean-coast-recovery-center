@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { site, accreditations } from "@/lib/site";
 import { editorialPolicyServed, EDITORIAL_POLICY_PATH } from "@/lib/editorial";
-import CorrespondenceDisclaimer from "@/components/CorrespondenceDisclaimer";
+import { DISCLAIMER_HEADING, DISCLAIMER_HREF } from "@/components/CorrespondenceDisclaimer";
 import { Phone, Mail, MapPin, Clock, Instagram, Facebook, Linkedin, ArrowRight } from "@/components/icons";
 
 const columns = [
@@ -98,6 +98,14 @@ export default function Footer() {
             <li className="flex items-center gap-3">
               <Clock className="h-4 w-4 shrink-0 text-ocean-400" /> {site.hours}
             </li>
+            <li className="text-xs leading-relaxed">
+              <Link
+                href={DISCLAIMER_HREF}
+                className="text-white/65 underline underline-offset-2 transition-colors hover:text-white"
+              >
+                {DISCLAIMER_HEADING}
+              </Link>
+            </li>
           </ul>
           <div className="mt-6 flex gap-3">
             <a
@@ -150,13 +158,6 @@ export default function Footer() {
             </ul>
           </div>
         ))}
-      </div>
-
-      {/* Electronic communications disclaimer — under the brand/contact block (email, phone, address). */}
-      <div className="border-t border-white/10">
-        <div className="container-wide py-8">
-          <CorrespondenceDisclaimer variant="compact" headingLevel={3} />
-        </div>
       </div>
 
       {/* Accreditations + legal */}
