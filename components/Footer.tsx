@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { site, accreditations } from "@/lib/site";
 import { editorialPolicyServed, EDITORIAL_POLICY_PATH } from "@/lib/editorial";
+import CorrespondenceDisclaimer from "@/components/CorrespondenceDisclaimer";
 import { Phone, Mail, MapPin, Clock, Instagram, Facebook, Linkedin, ArrowRight } from "@/components/icons";
 
 const columns = [
@@ -149,6 +150,13 @@ export default function Footer() {
             </ul>
           </div>
         ))}
+      </div>
+
+      {/* Electronic communications disclaimer — under the brand/contact block (email, phone, address). */}
+      <div className="border-t border-white/10">
+        <div className="container-wide py-8">
+          <CorrespondenceDisclaimer variant="compact" headingLevel={3} />
+        </div>
       </div>
 
       {/* Accreditations + legal */}

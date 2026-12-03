@@ -3,6 +3,7 @@ import PageHero from "@/components/PageHero";
 import SectionHeading from "@/components/SectionHeading";
 import Reveal from "@/components/Reveal";
 import ContactForm from "@/components/ContactForm";
+import CorrespondenceDisclaimer from "@/components/CorrespondenceDisclaimer";
 import { site, fitTitle } from "@/lib/site";
 import { Phone, Mail, MapPin, Clock } from "@/components/icons";
 
@@ -56,6 +57,10 @@ export default function ContactPage() {
               </Reveal>
             );
           })}
+        </div>
+        <div className="container-x mt-8">
+          {/* h2: sibling of the contact-card headings above. */}
+          <CorrespondenceDisclaimer variant="full" headingLevel={2} />
         </div>
       </section>
 
