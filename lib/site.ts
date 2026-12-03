@@ -101,6 +101,27 @@ export function fitTitle(title: string): string | { absolute: string } {
   return title.length <= 70 ? { absolute: title } : title;
 }
 
+/** Longest blog-post <title> we aim for (ClickUp 1dfjb8tm5yn). */
+export const BLOG_TITLE_MAX = 60;
+
+/**
+ * <title> for a blog post. `seoTitle` (the post's own SEO title, kept separate
+ * from the H1) wins when set; otherwise the H1 is used. Any brand already in it
+ * is stripped, then the full brand is added if the result stays within 60
+ * chars, else the short brand, else none. Never truncated, never "…". Returns
+ * the finished string so <title>, og:title and twitter:title all match.
+ */
+export function blogPostTitle(h1: string, seoTitle?: string | null): string {
+  const base = (seoTitle?.trim() || h1)
+    .replace(/\s*[|–—-]\s*Ocean Coast( Recovery( Center)?)?\s*$/i, "")
+    .trim();
+  for (const brand of [site.name, "Ocean Coast"]) {
+    const withBrand = `${base} | ${brand}`;
+    if (withBrand.length <= BLOG_TITLE_MAX) return withBrand;
+  }
+  return base;
+}
+
 /**
  * Absolute, slash-canonical URL for a route.
  *

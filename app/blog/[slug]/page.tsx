@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import PageHero from "@/components/PageHero";
 import CallbackCTA from "@/components/CallbackCTA";
-import { site, absoluteUrl, fitTitle } from "@/lib/site";
+import { site, absoluteUrl, blogPostTitle } from "@/lib/site";
 import {
   getAllPosts,
   getPost,
@@ -51,6 +51,7 @@ async function loadView(slug: string): Promise<PostView | null> {
       readMinutes: local.readMinutes,
       bodyHtml: local.bodyHtml,
       byline: getByline(local),
+      seo: local.seoTitle ? { title: local.seoTitle } : undefined,
     };
   }
   const cp = await getClarionPost(slug);
@@ -117,18 +118,18 @@ export async function generateMetadata({
   const { slug } = await params;
   const view = await loadView(slug);
   if (!view) return {};
+  // The post's SEO title (local seoTitle or Clarion's seo_meta.title) when set,
+  // else the H1; brand only if it fits in 60 chars (ClickUp 1dfjb8tm5yn). The
+  // on-page <h1> is untouched. Same string for <title>, og: and twitter:.
+  const title = blogPostTitle(view.title, view.seo?.title);
+  const description = view.seo?.description ?? view.excerpt;
   return {
-    // Bare title — the root layout template appends "| {site.name}". Clarion's
-    // seo_meta.title is the post's purpose-written SEO title (shorter than the
-    // headline, and distinct from the <h1>), but it bakes in the site name, so
-    // strip that and let fitTitle decide whether the brand fits.
-    title: fitTitle(
-      view.seo?.title?.replace(/\s*[|–—-]\s*Ocean Coast Recovery( Center)?\s*$/i, "").trim() ||
-        view.title
-    ),
-    description: view.seo?.description ?? view.excerpt,
+    title: { absolute: title },
+    description,
+    // A page-level twitter object replaces the layout's, so restate the card.
+    twitter: { card: "summary_large_image", title, description },
     openGraph: {
-      title: view.seo?.title ?? view.title,
+      title,
       description: view.seo?.description ?? view.excerpt,
       type: "article",
       // A page-level openGraph object replaces the parent's wholesale rather

@@ -6,6 +6,8 @@ import { site } from "@/lib/site";
 export type Post = {
   slug: string;
   title: string;
+  /** Optional SEO <title>, separate from the H1 (`title`). Max 60 chars. */
+  seoTitle?: string;
   date: string;
   category: string;
   excerpt: string;
