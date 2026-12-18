@@ -162,7 +162,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <link rel="preconnect" href={`https://${callTracking.accountId}.tctm.co`} />
       <link rel="dns-prefetch" href={clarion.api} />
       <link rel="dns-prefetch" href="https://www.clarionlabs.ai" />
-      <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
 
       {/* Call tracking (tctm.co) — renders as <script async>. Root layout, so it
           is on every page including campaign landing pages.

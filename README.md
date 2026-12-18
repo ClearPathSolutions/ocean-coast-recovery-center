@@ -67,7 +67,7 @@ idle, a fresh ad click re-attributes) and read back at submit time. Reading it l
 `location.search` is the bug this replaced: anyone who browsed before converting submitted as
 direct traffic, and the record still looked complete.
 
-`NEXT_PUBLIC_GA_ID` / `NEXT_PUBLIC_GTM_ID` remain optional — GA4 / Tag Manager load only when set.
+`NEXT_PUBLIC_GA_ID` remains optional — GA4 loads only when set. Google Tag Manager has been removed.
 
 > **The form's success message is gated on Clarion's response.** If the POST fails, the visitor
 > sees the "please call us" fallback with the real phone number instead of a success message the
