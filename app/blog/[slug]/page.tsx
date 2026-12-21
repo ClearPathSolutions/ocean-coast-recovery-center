@@ -20,6 +20,8 @@ import { ORGANIZATION_ID } from "@/lib/editorial";
 import ArticleByline from "@/components/ArticleByline";
 import { getClarionPosts, getClarionPost, estimateReadMinutes, CLARION_CATEGORY } from "@/lib/clarionBlog";
 import { cleanClarionHtml } from "@/lib/clarionHtml";
+import { fixReferenceLinks } from "@/lib/referenceLinks";
+import { h1Overrides } from "@/lib/h1-overrides";
 import { Clock, ArrowRight, Phone, ArrowLeft } from "@/components/icons";
 
 // Normalized shape both local and Clarion posts render through.
@@ -49,7 +51,7 @@ async function loadView(slug: string): Promise<PostView | null> {
       cover: coverFor(local.slug),
       coverAlt: local.title,
       readMinutes: local.readMinutes,
-      bodyHtml: local.bodyHtml,
+      bodyHtml: fixReferenceLinks(local.bodyHtml),
       byline: getByline(local),
       seo: local.seoTitle ? { title: local.seoTitle } : undefined,
     };
@@ -69,12 +71,16 @@ async function loadView(slug: string): Promise<PostView | null> {
       /<p\b[^>]*>(?:\s|<[^>]+>|&nbsp;)*medically\s+reviewed\s+by\b[\s\S]*?<\/p>/gi,
       ""
     );
-    const bodyHtml = cleanClarionHtml(body, {
-      origin: site.url,
-      trailingSlash: true,
-      knownBlogPaths: known,
-      fallbackAlt: cp.title,
-    });
+    // References items whose link text is a bare URL get the citation as
+    // their link text instead (Semrush non-descriptive anchor text).
+    const bodyHtml = fixReferenceLinks(
+      cleanClarionHtml(body, {
+        origin: site.url,
+        trailingSlash: true,
+        knownBlogPaths: known,
+        fallbackAlt: cp.title,
+      })
+    );
     return {
       slug: cp.slug,
       title: cp.title,
@@ -208,7 +214,9 @@ export default async function BlogPostPage({
     <>
       <PageHero
         eyebrow={post.category}
-        title={post.title}
+        // Visible H1 only (Semrush "H1 duplicates title"); <title>, og/twitter
+        // and JSON-LD headline stay on post.title.
+        title={h1Overrides[post.slug] ?? post.title}
         image={post.cover}
         imageAlt={post.coverAlt}
         crumbs={[{ label: "Home", href: "/" }, { label: "Blog", href: "/blog" }, { label: post.category }]}
